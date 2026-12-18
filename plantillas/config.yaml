@@ -1,0 +1,52 @@
+# Configuración común del bughunt. La leen todos los roles.
+# Nunca va una clave escrita acá: sólo dónde vive cada credencial.
+# Campos del skill bughunt-web v2, sección 15.1. (o) = obligatorio.
+
+app:
+  nombre:                                # (o) todos
+  url: https://app.ejemplo.com           # (o) cazador, verificador
+  otras_urls: {}                         # opcional · otras entradas de la misma app
+
+entorno_prueba:
+  cuenta:                                # (o) cuenta o espacio de prueba con datos inventados
+  como_confirmarlo:                      # (o) qué tiene que verse en pantalla antes de operar
+
+roles_de_prueba: []                      # opcional · qué cuentas hay para probar permisos
+  # - nombre: administrador
+  #   credencial: sesion_admin
+
+credenciales:                            # nombre + dónde vive. Sin claves.
+  - nombre: sesion_admin
+    donde_vive: sesion_del_usuario       # o: gestor de secretos, variable de entorno, etc.
+
+carpetas:
+  base:                                  # (o) carpeta de estado, fuera del skill y fuera del repo de la app
+  salida_local:
+
+ejecucion:
+  corridas_por_dia: 1
+  horarios: []
+  tope_minutos: 45
+  por_rol:                               # lo que se quiere; cada fila de ejecución anota lo que corrió de verdad
+    director:    {herramienta: , modelo: , ajustes: {}}
+    generador:   {herramienta: , modelo: , ajustes: {}}
+    cazador:     {herramienta: , modelo: , ajustes: {}}
+    verificador: {herramienta: , modelo: , ajustes: {}}
+  capacidades:
+    navegador:                           # con qué se maneja la app
+    agente_nuevo:                        # cómo se lanza un agente que no vio lo anterior
+    issues:                              # cómo se crean los issues
+    publicar:                            # dónde se publica el dashboard
+
+navegador:
+  sitios_permitidos: []                  # (o) únicos sitios que abre el cazador: la app y su dominio de inicio de sesión
+  sin_sesion_en: []                      # sitios donde el navegador del cazador no debería tener sesión (donde vive el código)
+
+niveles: [crítica, alta, media]
+muro: cazador_solo_navegador             # o espacio_aparte, o por_instruccion
+critico_para_el_negocio: >
+  Qué cuenta como crítico en esta app, en una o dos frases.
+dashboard:                               # dirección del dashboard publicado
+retro: semanal
+
+extra: {}                                # lo que haga falta y no tenga campo todavía
