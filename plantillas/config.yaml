@@ -38,8 +38,12 @@ ejecucion:
     issues:                              # cómo se crean los issues
     publicar:                            # dónde se publica el dashboard
 
+navegador:
+  sitios_permitidos: []                  # (o) únicos sitios que abre el cazador: la app y su dominio de inicio de sesión
+  sin_sesion_en: []                      # sitios donde el navegador del cazador no debería tener sesión (donde vive el código)
+
 niveles: [crítica, alta, media]
-muro: espacio_aparte                     # o por_instruccion
+muro: cazador_solo_navegador             # o espacio_aparte, o por_instruccion
 critico_para_el_negocio: >
   Qué cuenta como crítico en esta app, en una o dos frases.
 dashboard:                               # dirección del dashboard publicado
