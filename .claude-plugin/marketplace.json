@@ -1,0 +1,12 @@
+{
+  "name": "bughunt",
+  "owner": { "name": "f-o-x-i-o", "url": "https://github.com/f-o-x-i-o" },
+  "description": "Marketplace del plugin bughunt-web.",
+  "plugins": [
+    {
+      "name": "bughunt-web",
+      "source": "./",
+      "description": "QA exploratorio de caja gris basado en riesgo, con un cazador que sólo tiene el navegador."
+    }
+  ]
+}

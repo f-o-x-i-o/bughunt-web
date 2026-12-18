@@ -7,7 +7,7 @@ El skill se corrige con evidencia que viene de afuera del agente. Este documento
 1. **Captura, en cada corrida.** Se anota en la bitácora, parte 11.
 2. **Retro semanal, o a pedido.** El director mide, busca patrones y propone como máximo 3 cambios.
 3. **Aprobación.** Una persona dice sí o no a cada cambio. Nada cambia sin su sí.
-4. **Entrega.** Cambios chicos y puntuales al `SKILL.md`, con una línea nueva en el historial de versiones. En este repo, por pull request.
+4. **Entrega.** Cambios chicos y puntuales al `SKILL.md`, con una línea nueva en el historial de versiones. En este repo, por pull request. Para que la versión nueva le llegue a quien usa el plugin, el mismo PR sube `version` en `.claude-plugin/plugin.json` y agrega su línea en `CHANGELOG.md`; al mergear se crea el tag `vX.Y.Z`.
 5. **Control.** Si los números empeoran, la retro siguiente propone deshacer el cambio.
 
 ## Qué se captura (bitácora, parte 11)

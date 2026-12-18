@@ -10,7 +10,7 @@ PASO 1. Cargá el skill bughunt-web y seguí su método entero en el rol de dire
 
 PASO 2. Carpeta de estado: `<carpeta base>`. Leé `config.yaml` entero y de `bitacora.md` las partes 1 a 8, las dos últimas corridas de la parte 9 y las partes 10 y 11.
 
-PASO 3. Comprobá que existe el agente "bughunt-cazador" y que el navegador responde. Si falta alguno, no caces por otra vía: anotá una fila de ejecución "bloqueada" con el motivo, avisá y terminá. Vos no abras el navegador.
+PASO 3. Comprobá que existe el agente cazador (con el plugin de Claude Code se llama "bughunt-web:bughunt-cazador") y que el navegador responde. Si falta alguno, no caces por otra vía: anotá una fila de ejecución "bloqueada" con el motivo, avisá y terminá. Vos no abras el navegador.
 
 EL MURO. El cazador nunca ve código. Sólo sabe lo que le escribís en el encargo, así que el encargo no puede nombrar archivos, funciones, rutas de código, texto de pull requests ni nada de la carpeta de caja blanca. Vos sí podés listar issues del repo, leer los que abrió el skill, crear issues y comentar o reabrir esos mismos issues.
 
