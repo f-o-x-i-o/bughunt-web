@@ -13,7 +13,7 @@ Invocación típica: "corré un bughunt sobre https://app.ejemplo.com y reportá
 
 Escribí todo (issues, bitácora, respuesta) en el idioma del usuario.
 
-**Versión 2 (2026-12-18).** Suma roles con límites propios (sección 0), un generador de hipótesis que lee el código sin que el cazador lo vea (12), dashboard (13) y mejora continua del skill (14).
+**Versión 2.1 (2026-12-18).** Suma roles con límites propios (sección 0), un generador de hipótesis que lee el código sin que el cazador lo vea (12), dashboard (13) y mejora continua del skill (14).
 
 ## 0. Roles, configuración y carpeta de estado
 
@@ -70,7 +70,7 @@ Límites fijos, valen aunque el pedido diga otra cosa:
 - **Sólo el entorno de prueba.** Antes de operar, confirmá en pantalla en qué cuenta estás.
 - **Nada que salga del entorno.** No mandes mails, mensajes ni invitaciones. No toques suscripciones ni pagos reales. **No aprietes nada que actúe sobre algo compartido con otros clientes** (un servidor común, un dispositivo, una configuración global): eso sale del entorno aunque el botón esté en la pantalla de prueba.
 - **Seguridad: sólo revisión defensiva** (sección 7). No armes cargas de inyección ni intentos de saltear controles.
-- **En GitHub sólo se crean issues y sus etiquetas de nivel**, y los crea el director (5.8). No toques código, ramas ni configuración.
+- **En GitHub sólo se crean issues y sus etiquetas de nivel**, y sobre los issues propios se comenta o se reabre al reverificar (16). Lo hace el director (5.8). No toques código, ramas ni configuración.
 - **Dejá el entorno como lo encontraste**, salvo los datos de prueba que sembraste, y anotalos.
 
 ## 2. La idea central
@@ -485,9 +485,24 @@ Las del cazador van al mismo archivo, numeradas Unn.
   Qué pasó · Regla · Para qué rol · Estado: <observación | activa | espera ok | en el skill v… | retirada>
 ```
 
+## 16. Seguimiento de issues cerrados
+
+Un issue cerrado no es un bug arreglado hasta que se lo vuelve a probar. Al empezar cada corrida, antes de la fase 1:
+
+1. El director lista los issues que abrió este skill y que se cerraron desde la última revisión (bitácora, parte 5: cada bug lleva su estado). Al cazador le pasa sólo el número y los pasos del issue, nunca el pull request ni el commit que lo cerró.
+2. El cazador repite los pasos desde cero en el entorno de prueba, con datos nuevos, y prueba además una variante cercana. Hasta 3 issues y 10 minutos por corrida; el resto queda en cola, primero los de nivel más alto.
+3. Veredicto, anotado en la parte 5 con fecha y corrida:
+   - **verificado**: ya no falla. El director lo comenta en el issue.
+   - **sigue fallando**: la primera vez, el director comenta la evidencia y pregunta si el arreglo está desplegado; queda "a reverificar". Si falla otra vez en una corrida posterior, lo reabre con la evidencia.
+   - **no se pudo reverificar**: se anota por qué y queda en cola.
+4. La fila de ejecución lo lleva en la nota: `reverificados: #n ok, #m reabierto`. Un reabierto no suma como bug nuevo, pero es un escape del arreglo y va a la parte 11.
+
+Los cerrados como "no es un bug" o duplicado no se reverifican: se anotan como veredicto para la mejora continua (14).
+
 ## Historial de versiones
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
 | 1 | dic 2026 | Método de caza de caja negra, tras 38 corridas |
 | 2 | 2026-12-18 | Roles y muro, configuración, generador, niveles, dashboard, mejora continua |
+| 2.1 | 2026-12-18 | Seguimiento de issues cerrados y reverificación (16) |

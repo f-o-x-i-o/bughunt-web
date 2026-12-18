@@ -2,7 +2,7 @@
 
 Skill para cazar bugs críticos de comportamiento en una app web propia, sobre un entorno de prueba, y reportar sólo los confirmados como issues. Está escrito para un agente de IA (Claude, Codex u otro): pide capacidades (un navegador, un agente nuevo, crear issues, publicar una página) y no herramientas de un producto en particular.
 
-Versión 2 (2026-12-18).
+Versión 2.1 (2026-12-18).
 
 ## Qué trae
 
@@ -42,3 +42,7 @@ Las credenciales nunca se escriben en la configuración: sólo se anota dónde v
 ## Mejora continua
 
 El skill se corrige con evidencia: las lecciones se anotan en la bitácora, una retro semanal propone como máximo tres cambios, cada uno atado a su evidencia, y una persona los aprueba. Una queja sola no es una regla.
+
+## Seguimiento de issues cerrados
+
+Un issue cerrado no cuenta como arreglado hasta que se vuelve a probar. En cada corrida el skill revisa los issues que abrió y que se cerraron, repite sus pasos en el entorno de prueba y anota el veredicto: verificado, sigue fallando (se comenta y, si se repite, se reabre) o no se pudo reverificar.
