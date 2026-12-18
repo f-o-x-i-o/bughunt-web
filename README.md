@@ -13,6 +13,7 @@ Versión 2.2 (2026-12-18).
 | `plantillas/config.yaml` | Configuración común: app, entorno de prueba, credenciales por referencia, carpetas, cadencia, herramienta y modelo por rol, sitios permitidos. |
 | `plantillas/config-director.yaml` | Lo que sólo ven el director y el generador: repo de la app y carpeta de la justificación. |
 | `plantillas/bitacora.md` | Esqueleto de la bitácora, la memoria de cada app. |
+| `plantillas/encargo-tarea-programada.md` | Encargo listo para una tarea programada en rol director. |
 | `plantillas/lote-hipotesis.md` | Formato del lote de hipótesis que escribe el generador. |
 | `dashboard/datos_dashboard.py` | Lee las ejecuciones de la bitácora y la configuración, y escribe los dos CSV del dashboard. |
 | `dashboard/pagina_dashboard.html` | Página de ejemplo para un dashboard de tipo Data de Claude. |
@@ -38,11 +39,14 @@ El generador lee el código y escribe hipótesis de bugs como pruebas de usuario
 
 ## Cómo empezar
 
-1. Instalá esta carpeta como skill en tu herramienta.
-2. Creá una carpeta de estado fuera del repo de la app y copiá ahí `plantillas/config.yaml` y `plantillas/bitacora.md`. Completá los campos obligatorios; lo que falte, el skill lo pide todo junto al empezar.
+Sirve para sumarlo a un proyecto que ya existe, sin tocar la app.
+
+1. Instalá `SKILL.md` como skill en tu herramienta.
+2. Creá una carpeta de estado fuera del repo de la app y copiá ahí `plantillas/config.yaml` y `plantillas/bitacora.md`. Completá los campos obligatorios (`docs/configuracion.md`); lo que falte, el skill lo pide todo junto al empezar.
 3. Copiá `plantillas/config-director.yaml` a una carpeta aparte que los cazadores no puedan leer.
-4. Dejá listo el navegador del cazador con la guía [docs/onboarding-navegador.md](docs/onboarding-navegador.md): sesión de la app, sitios permitidos y el agente que sólo tiene navegador (`agentes/bughunt-cazador.md`).
-5. Pedí: "corré un bughunt sobre https://app.ejemplo.com".
+4. Copiá `agentes/bughunt-cazador.md` a `.claude/agents/` del repo que clona tu proyecto.
+5. Prepará el navegador del cazador con `docs/onboarding-navegador.md` y corré la prueba de límites.
+6. Para una caza a mano, pedí: "corré un bughunt sobre https://app.ejemplo.com". Para que corra sola, creá una tarea programada con `plantillas/encargo-tarea-programada.md`.
 
 Las credenciales nunca se escriben en la configuración: sólo se anota dónde vive cada una.
 
