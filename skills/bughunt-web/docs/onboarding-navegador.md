@@ -16,6 +16,12 @@ Pedile al agente que abra la dirección de la app en el navegador integrado. Apa
 
 Iniciá sesión vos, con tu usuario de prueba. El agente no escribe contraseñas. La sesión queda guardada en ese navegador para las corridas siguientes. Si una corrida anota "sin sesión", repetí este paso.
 
+Si en vez de dejar la sesión iniciada usás un gestor de credenciales (la clave la guardás vos y el agente la usa por nombre, sin verla):
+
+- El usuario que guardás en el gestor tiene que ser exactamente el usuario de prueba que creaste.
+- Si le pasás la clave por la entrada estándar, no le agregues un salto de línea: `printf '%s' "$CLAVE"`, no `echo "$CLAVE"`. Algunos gestores guardan ese salto como parte de la clave y la app la rechaza.
+- Probá el login una vez antes de la primera corrida y confirmá en la pantalla que entró.
+
 Comprobá que en pantalla se vea el nombre del entorno de prueba (el campo `entorno_prueba.como_confirmarlo` de la configuración dice qué mirar).
 
 ## Paso 2. Revisar los sitios permitidos

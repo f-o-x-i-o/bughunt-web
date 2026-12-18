@@ -13,7 +13,7 @@ Invocación típica: "corré un bughunt sobre https://app.ejemplo.com y reportá
 
 Escribí todo (issues, bitácora, respuesta) en el idioma del usuario.
 
-**Versión 2.3.0 (2026-12-18).** Suma roles con límites propios (sección 0), un generador de hipótesis que lee el código sin que el cazador lo vea (12), dashboard (13) y mejora continua del skill (14).
+**Versión 2.3.1 (2026-12-18).** Suma roles con límites propios (sección 0), un generador de hipótesis que lee el código sin que el cazador lo vea (12), dashboard (13) y mejora continua del skill (14).
 
 ## 0. Roles, configuración y carpeta de estado
 
@@ -165,6 +165,7 @@ Hasta 15 minutos, antes de probar nada.
 ### 5.1 Preparar
 
 - **Sesión primero.** Antes de leer nada largo, abrí la app y comprobá la sesión con una ruta de lectura. Si pide login, anotá "sin sesión" en la bitácora y **avisale al usuario en el acto** por la vía que llegue (notificación, si es una tarea programada). En la campaña se perdieron seis corridas seguidas sin sesión antes de que el usuario se enterara.
+- **Director: dos comprobaciones antes de lanzar al cazador.** (1) Que la app que se sirve sea la versión que se quiere probar: rama, fecha o versión que muestra la pantalla o el despliegue. En una prueba, media corrida se cazó sobre una versión vieja. (2) Si la sesión la abre un gestor de credenciales, probala una vez y mirá la pantalla (el nombre del usuario, una ruta de lectura). Que el gestor diga "sesión iniciada" sólo significa que llenó y envió el formulario, no que la app aceptó. En la misma prueba se perdieron dos intentos porque el usuario guardado en el gestor no era el que se había creado. Si falla, avisá al usuario con la causa probable antes de lanzar a nadie.
 - Leé la bitácora (sección 3).
 - Hacé el chequeo de configuración (sección 0).
 - **Director:** listá todos los issues del repo, abiertos y cerrados, para no duplicar y pasá al lote los "ya conocidos" en palabras de usuario. El cazador los lee ahí; no entra a GitHub.
@@ -509,3 +510,4 @@ Los cerrados como "no es un bug" o duplicado no se reverifican: se anotan como v
 | 2.1 | 2026-12-18 | Seguimiento de issues cerrados y reverificación (16) |
 | 2.2 | 2026-12-18 | Cazador sólo con navegador y guía de onboarding |
 | 2.3.0 | 2026-12-18 | Plugin de Claude Code; adaptador de Claude aparte |
+| 2.3.1 | 2026-12-18 | Antes de lanzar: versión servida y login del gestor comprobados por el director (5.1) |

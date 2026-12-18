@@ -1,6 +1,6 @@
 {
   "name": "bughunt-web",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "QA exploratorio de caja gris basado en riesgo: caza bugs críticos de comportamiento en una app web propia, sobre un entorno de prueba, con un cazador que sólo tiene el navegador, y reporta los confirmados como issues.",
   "author": { "name": "f-o-x-i-o", "url": "https://github.com/f-o-x-i-o" },
   "homepage": "https://github.com/f-o-x-i-o/bughunt-web",
