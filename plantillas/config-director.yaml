@@ -1,0 +1,6 @@
+# Configuración que sólo leen el director y el generador. Nunca llega a un cazador.
+repo: dueño/repo                         # (o) repo de la app y de los issues
+rama: main
+etiquetas: {critica: "sev:critica", alta: "sev:alta", media: "sev:media"}
+carpeta_justificacion:                   # (o) carpeta aparte para la justificación de caja blanca
+extra: {}
