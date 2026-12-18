@@ -41,7 +41,7 @@ La lista de sitios permitidos no alcanza como muro. En sesiones que corren sin p
 
 Por eso el muro real son tres cosas juntas:
 
-1. **Un agente que sólo tiene el navegador.** La definición está en `agentes/bughunt-cazador.md`. Copiala a `.claude/agents/` del proyecto donde corre el director. Su lista de herramientas es cerrada: no tiene archivos, comandos ni forma de pedir acceso a sitios nuevos.
+1. **Un agente que sólo tiene el navegador.** Con Claude Code viene en el plugin bughunt-web y se llama `bughunt-web:bughunt-cazador` (ver `adaptadores/claude.md`); no hace falta copiarlo. Si el proyecto tiene una copia vieja en `.claude/agents/bughunt-cazador.md`, borrala: le gana a la del plugin. Su lista de herramientas es cerrada: no tiene archivos, comandos ni forma de pedir acceso a sitios nuevos.
 2. **La lista `navegador.sitios_permitidos` de `config.yaml`**, con la app y su dominio de inicio de sesión. El director se la pasa al cazador en el encargo y el cazador se niega a salir de ahí.
 3. **La declaración de cierre del cazador**: qué sitios abrió. Si aparece uno fuera de la lista, la corrida se anota como contaminada.
 
@@ -60,6 +60,6 @@ Resultado esperado: sólo herramientas del navegador, ninguna forma de leer arch
 - [ ] Sesión de la app iniciada en el navegador integrado, en el entorno de prueba.
 - [ ] Sitios permitidos revisados: ninguno donde viva el código.
 - [ ] Acceso a la red local bloqueado.
-- [ ] `agentes/bughunt-cazador.md` copiado a `.claude/agents/` del proyecto.
+- [ ] Plugin bughunt-web habilitado y el agente `bughunt-web:bughunt-cazador` visible; sin copia vieja en `.claude/agents/`.
 - [ ] `navegador.sitios_permitidos` completo en `config.yaml`.
 - [ ] Prueba de límites corrida y con el resultado esperado.

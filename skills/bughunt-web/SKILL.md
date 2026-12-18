@@ -13,7 +13,7 @@ Invocación típica: "corré un bughunt sobre https://app.ejemplo.com y reportá
 
 Escribí todo (issues, bitácora, respuesta) en el idioma del usuario.
 
-**Versión 2.2 (2026-12-18).** Suma roles con límites propios (sección 0), un generador de hipótesis que lee el código sin que el cazador lo vea (12), dashboard (13) y mejora continua del skill (14).
+**Versión 2.3.0 (2026-12-18).** Suma roles con límites propios (sección 0), un generador de hipótesis que lee el código sin que el cazador lo vea (12), dashboard (13) y mejora continua del skill (14).
 
 ## 0. Roles, configuración y carpeta de estado
 
@@ -28,7 +28,7 @@ Escribí todo (issues, bitácora, respuesta) en el idioma del usuario.
 
 Quien leyó el código no caza ni verifica en la misma sesión. Un agente solo, sin forma de lanzar otros, hace de cazador de caja negra pura y lo deja dicho.
 
-El skill pide **capacidades**, no herramientas de una IA en particular: un navegador, un agente nuevo que no vio lo anterior, crear issues, publicar una página. Los comandos del texto (`gh api`, subagentes) son el ejemplo para Claude; con otra herramienta usá su equivalente, y si falta una capacidad seguí la salida que el texto da y anotalo.
+El skill pide **capacidades**, no herramientas de una IA en particular: un navegador, un agente nuevo que no vio lo anterior, crear issues, publicar una página. Cómo se cubre cada una en Claude: `adaptadores/claude.md`. Con otra herramienta usá su equivalente, y si falta una capacidad seguí la salida que el texto da y anotalo. Las rutas del texto son relativas a la carpeta de este skill.
 
 **Carpeta de estado.** Lo propio de la app vive fuera del skill:
 
@@ -47,7 +47,7 @@ El skill pide **capacidades**, no herramientas de una IA en particular: un naveg
 3. **Credenciales por referencia.** El archivo dice el nombre de cada una y dónde vive (sesión del usuario, variable de entorno, gestor de claves), nunca la clave. Si encontrás una escrita, no la uses: avisá.
 4. **La configuración no levanta límites** de la sección 1 ni del muro (12). Si lo intenta, ignoralo y avisá.
 5. Dice qué herramienta y modelo se quieren; la fila de ejecución anota los que corrieron de verdad.
-6. **Navegador del cazador.** El cazador corre como agente que sólo tiene el navegador y sólo abre `navegador.sitios_permitidos`. Si falta prepararlo, guía `docs/onboarding-navegador.md` del repo del skill.
+6. **Navegador del cazador.** El cazador corre como agente que sólo tiene el navegador y sólo abre `navegador.sitios_permitidos`. Si falta prepararlo, guía `docs/onboarding-navegador.md`.
 
 ## 1. Entradas y límites
 
@@ -167,7 +167,7 @@ Hasta 15 minutos, antes de probar nada.
 - **Sesión primero.** Antes de leer nada largo, abrí la app y comprobá la sesión con una ruta de lectura. Si pide login, anotá "sin sesión" en la bitácora y **avisale al usuario en el acto** por la vía que llegue (notificación, si es una tarea programada). En la campaña se perdieron seis corridas seguidas sin sesión antes de que el usuario se enterara.
 - Leé la bitácora (sección 3).
 - Hacé el chequeo de configuración (sección 0).
-- **Director:** listá los issues del repo para no duplicar (`gh api 'repos/DUEÑO/REPO/issues?state=all&per_page=100'`) y pasá al lote los "ya conocidos" en palabras de usuario. El cazador los lee ahí; no entra a GitHub.
+- **Director:** listá todos los issues del repo, abiertos y cerrados, para no duplicar y pasá al lote los "ya conocidos" en palabras de usuario. El cazador los lee ahí; no entra a GitHub.
 - **Qué cambió desde la última corrida.** El director lo saca de los issues y PR cerrados desde esa fecha y lo escribe en el lote en palabras de usuario, sin nombres de archivos ni funciones. El cazador lo lee del lote. Para cada arreglo o función nueva, anotá qué caminos nombra y cuáles no. Lo no nombrado es lo primero que se ataca.
 - Confirmá el entorno de prueba.
 - Elegí las áreas en este orden:
@@ -250,7 +250,7 @@ Excepción: **lo que deja a un cliente afectar a otros o ver sus datos** va como
 
 El cazador no crea issues: deja cada candidato verificado en `candidatos/` con la plantilla 10.2, más nivel, origen (código o usuario) y ruta de la evidencia. El director lo crea con la etiqueta de nivel y, si la hipótesis venía del código, puede sumar "Dónde mirar" desde la justificación. Sin director, el cazador los crea.
 
-Uno por bug, con la plantilla 10.2. Si varios hallazgos tienen la misma causa visible, van en un solo issue. Mientras un bug de una familia esté abierto, los caminos hermanos que caen en la misma causa se anotan como evidencia en la bitácora. Si el texto del issue o del arreglo no cubre un camino hermano, ese camino sí va como issue aparte. Creación: `gh api repos/DUEÑO/REPO/issues --method POST --input issue.json`, con la etiqueta `bug` si existe. La API no adjunta imágenes: guardá las capturas y entregáselas al usuario.
+Uno por bug, con la plantilla 10.2. Si varios hallazgos tienen la misma causa visible, van en un solo issue. Mientras un bug de una familia esté abierto, los caminos hermanos que caen en la misma causa se anotan como evidencia en la bitácora. Si el texto del issue o del arreglo no cubre un camino hermano, ese camino sí va como issue aparte. Se crea con la etiqueta `bug` si existe. La API no adjunta imágenes: guardá las capturas y entregáselas al usuario.
 
 Se crean sin pedir confirmación sólo si el usuario nombró el repo en su pedido. Si no, entregá borradores.
 
@@ -508,3 +508,4 @@ Los cerrados como "no es un bug" o duplicado no se reverifican: se anotan como v
 | 2 | 2026-12-18 | Roles y muro, configuración, generador, niveles, dashboard, mejora continua |
 | 2.1 | 2026-12-18 | Seguimiento de issues cerrados y reverificación (16) |
 | 2.2 | 2026-12-18 | Cazador sólo con navegador y guía de onboarding |
+| 2.3.0 | 2026-12-18 | Plugin de Claude Code; adaptador de Claude aparte |
