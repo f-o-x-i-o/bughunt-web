@@ -6,14 +6,22 @@ Versión 2.2 (2026-12-18).
 
 ## Qué trae
 
-- `SKILL.md`: el método completo. Es el único archivo que hace falta instalar como skill.
-- `plantillas/config.yaml`: configuración común (app, entorno de prueba, credenciales por referencia, carpetas, corridas por día, herramienta y modelo por rol).
-- `plantillas/config-director.yaml`: lo que sólo ven el director y el generador (repo de la app, carpeta de la justificación).
-- `plantillas/bitacora.md`: esqueleto de la bitácora, que es la memoria de cada app.
-- `agentes/bughunt-cazador.md`: definición del cazador como agente con lista cerrada de herramientas (sólo el navegador).
-- `docs/onboarding-navegador.md`: guía con capturas para preparar el navegador la primera vez.
-- `dashboard/datos_dashboard.py`: lee la tabla de ejecuciones de la bitácora y la configuración, y escribe dos CSV (bugs por día y acumulado; estado de la configuración).
-- `dashboard/pagina_dashboard.html`: página de ejemplo para un dashboard de tipo Data de Claude. En otra herramienta, cualquier gráfico sobre los dos CSV sirve.
+| Archivo | Para qué |
+|---|---|
+| `SKILL.md` | El método completo. Es lo único que hace falta instalar como skill. |
+| `agentes/bughunt-cazador.md` | Ficha del cazador: un agente con lista cerrada de herramientas, sólo el navegador. |
+| `plantillas/config.yaml` | Configuración común: app, entorno de prueba, credenciales por referencia, carpetas, cadencia, herramienta y modelo por rol, sitios permitidos. |
+| `plantillas/config-director.yaml` | Lo que sólo ven el director y el generador: repo de la app y carpeta de la justificación. |
+| `plantillas/bitacora.md` | Esqueleto de la bitácora, la memoria de cada app. |
+| `plantillas/lote-hipotesis.md` | Formato del lote de hipótesis que escribe el generador. |
+| `dashboard/datos_dashboard.py` | Lee las ejecuciones de la bitácora y la configuración, y escribe los dos CSV del dashboard. |
+| `dashboard/pagina_dashboard.html` | Página de ejemplo para un dashboard de tipo Data de Claude. |
+| `dashboard/ACTUALIZAR.md` | Cómo actualizar el dashboard después de cada corrida. |
+| `docs/onboarding-navegador.md` | Guía con capturas para preparar el navegador del cazador la primera vez. |
+| `docs/configuracion.md` | Todos los campos de la configuración y cuáles son obligatorios. |
+| `docs/mejora-continua.md` | Ciclo de mejora del skill: qué se captura, qué mide la retro y formato de la propuesta. |
+
+Lo propio de cada app (configuración real, bitácora, hipótesis, evidencia) no va en este repo: vive en la carpeta de estado de esa app.
 
 ## Idea central
 
